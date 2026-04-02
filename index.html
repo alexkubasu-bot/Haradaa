@@ -1,0 +1,1034 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>Harada Method | Alex Kubasu</title>
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="apple-mobile-web-app-title" content="Harada AK">
+    <meta name="theme-color" content="#059669">
+    <link rel="manifest" id="pwa-manifest">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <style>
+        * { font-family: 'Inter', sans-serif; }
+        .serif { font-family: 'Playfair Display', serif; }
+        .glass-panel {
+            background: rgba(255, 255, 255, 0.85);
+            backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.5);
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.05);
+        }
+        .dark .glass-panel {
+            background: rgba(15, 23, 42, 0.85);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        .pillar-card { transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1); }
+        .pillar-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.15);
+        }
+        .task-row { transition: all 0.3s ease; }
+        .task-row:hover {
+            background: rgba(99, 102, 241, 0.05);
+            transform: translateX(8px);
+        }
+        .calendar-day { transition: all 0.2s ease; }
+        .calendar-day:hover {
+            transform: scale(1.2);
+            z-index: 20;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+        }
+        .fade-in-up { animation: fadeInUp 0.6s ease-out; }
+        @keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .stagger-1 { animation-delay: 0.1s; }
+        .stagger-2 { animation-delay: 0.2s; }
+        .stagger-3 { animation-delay: 0.3s; }
+        .checkbox-harada {
+            appearance: none;
+            width: 28px;
+            height: 28px;
+            border: 3px solid #e2e8f0;
+            border-radius: 8px;
+            cursor: pointer;
+            position: relative;
+            transition: all 0.3s;
+            background: white;
+        }
+        .checkbox-harada:checked {
+            background: linear-gradient(135deg, #059669 0%, #10b981 100%);
+            border-color: transparent;
+        }
+        .checkbox-harada:checked::after {
+            content: '✓';
+            position: absolute;
+            color: white;
+            font-size: 16px;
+            font-weight: bold;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+        }
+        .central-dream-glow {
+            background: linear-gradient(135deg, #1e293b 0%, #334155 100%);
+            position: relative;
+            overflow: hidden;
+        }
+        .central-dream-glow::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(99, 102, 241, 0.15) 0%, transparent 70%);
+            animation: pulse 4s ease-in-out infinite;
+        }
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); opacity: 0.5; }
+            50% { transform: scale(1.1); opacity: 0.8; }
+        }
+        .month-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+        @media (max-width: 1024px) { .month-grid { grid-template-columns: repeat(2, 1fr); } }
+        @media (max-width: 640px) { .month-grid { grid-template-columns: 1fr; } }
+        .pillar-body { border-left: 4px solid #f97316; }
+        .pillar-control { border-left: 4px solid #3b82f6; }
+        .pillar-technique { border-left: 4px solid #8b5cf6; }
+        .pillar-digital { border-left: 4px solid #06b6d4; }
+        .pillar-mind { border-left: 4px solid #ec4899; }
+        .pillar-spirit { border-left: 4px solid #f59e0b; }
+        .pillar-karma { border-left: 4px solid #10b981; }
+        .pillar-team { border-left: 4px solid #6366f1; }
+        .confetti {
+            position: fixed;
+            width: 10px;
+            height: 10px;
+            background: #10b981;
+            animation: confetti-fall 3s ease-out forwards;
+            z-index: 9999;
+        }
+        @keyframes confetti-fall {
+            0% { transform: translateY(-100px) rotate(0deg); opacity: 1; }
+            100% { transform: translateY(100vh) rotate(720deg); opacity: 0; }
+        }
+        .resource-link { transition: all 0.3s; }
+        .resource-link:hover {
+            transform: translateX(8px);
+            background: rgba(99, 102, 241, 0.1);
+        }
+    </style>
+</head>
+<body class="bg-gradient-to-br from-slate-50 via-blue-50 to-indigo-50 dark:from-slate-900 dark:via-slate-800 dark:to-indigo-950 min-h-screen text-slate-800 dark:text-slate-100 transition-colors duration-500">
+    <nav class="glass-panel sticky top-0 z-50 px-6 py-4 mb-8 border-b border-slate-200 dark:border-slate-700">
+        <div class="max-w-7xl mx-auto flex justify-between items-center">
+            <div class="flex items-center gap-4">
+                <div class="w-12 h-12 rounded-2xl bg-gradient-to-br from-emerald-500 to-teal-600 flex items-center justify-center text-white shadow-lg">
+                    <i data-lucide="target" class="w-7 h-7"></i>
+                </div>
+                <div>
+                    <h1 class="text-2xl font-bold tracking-tight">Harada Method</h1>
+                    <p class="text-sm text-slate-500 dark:text-slate-400 font-medium">EPR Consultant & Digital Expert Journey</p>
+                </div>
+            </div>
+            <div class="flex items-center gap-4">
+                <div class="hidden md:flex items-center gap-2 px-4 py-2 rounded-full bg-white/50 dark:bg-slate-800/50 border border-slate-200 dark:border-slate-700">
+                    <div class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></div>
+                    <span class="text-sm font-medium">Alex Kubasu</span>
+                    <span class="text-slate-400">|</span>
+                    <span class="text-sm text-slate-600 dark:text-slate-400">WWF-Kenya</span>
+                </div>
+                <button onclick="toggleTheme()" class="p-3 rounded-xl hover:bg-slate-200 dark:hover:bg-slate-700 transition-all">
+                    <i data-lucide="sun" class="w-5 h-5 hidden dark:block"></i>
+                    <i data-lucide="moon" class="w-5 h-5 block dark:hidden"></i>
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <div class="max-w-7xl mx-auto px-6 pb-12 space-y-8">
+        <div class="central-dream-glow rounded-3xl p-8 text-white shadow-2xl fade-in-up relative overflow-hidden">
+            <div class="relative z-10">
+                <div class="flex items-center gap-3 mb-4 text-emerald-300">
+                    <i data-lucide="sparkles" class="w-5 h-5"></i>
+                    <span class="text-sm font-bold uppercase tracking-wider">Central Dream</span>
+                </div>
+                <h2 class="serif text-3xl md:text-4xl font-bold leading-tight max-w-4xl">
+                    Become a fully fledged <span class="text-emerald-300">EPR Consultant</span> and <span class="text-cyan-300">Digital Expert</span> par excellence while excelling as Green Economy and Policy Lead at WWF-Kenya.
+                </h2>
+                <div class="mt-6 flex items-center gap-6">
+                    <div class="flex items-center gap-2">
+                        <div class="w-12 h-12 rounded-full bg-white/20 backdrop-blur flex items-center justify-center">
+                            <span class="text-xl font-bold" id="overallProgress">0%</span>
+                        </div>
+                        <span class="text-sm opacity-80">Overall Progress</span>
+                    </div>
+                    <div class="h-8 w-px bg-white/20"></div>
+                    <div class="flex items-center gap-2 text-sm opacity-80">
+                        <i data-lucide="calendar" class="w-4 h-4"></i>
+                        <span id="currentDate"></span>
+                    </div>
+                </div>
+            </div>
+            <div class="absolute top-0 right-0 w-64 h-64 bg-emerald-500/20 rounded-full blur-3xl"></div>
+            <div class="absolute bottom-0 left-0 w-96 h-96 bg-blue-500/10 rounded-full blur-3xl"></div>
+        </div>
+
+        <div class="grid grid-cols-2 md:grid-cols-4 gap-4 fade-in-up stagger-1">
+            <div class="glass-panel rounded-2xl p-6 text-center hover:scale-105 transition-transform">
+                <div class="w-14 h-14 mx-auto mb-3 rounded-2xl bg-orange-100 dark:bg-orange-900/30 text-orange-600 flex items-center justify-center">
+                    <i data-lucide="activity" class="w-7 h-7"></i>
+                </div>
+                <p class="text-3xl font-bold text-slate-800 dark:text-white" id="bodyScore">0%</p>
+                <p class="text-sm text-slate-500 dark:text-slate-400 mt-1">Body</p>
+            </div>
+            <div class="glass-panel rounded-2xl p-6 text-center hover:scale-105 transition-transform">
+                <div class="w-14 h-14 mx-auto mb-3 rounded-2xl bg-blue-100 dark:bg-blue-900/30 text-blue-600 flex items-center justify-center">
+                    <i data-lucide="sliders" class="w-7 h-7"></i>
+                </div>
+                <p class="text-3xl font-bold text-slate-800 dark:text-white" id="controlScore">0%</p>
+                <p class="text-sm text-slate-500 dark:text-slate-400 mt-1">Control</p>
+            </div>
+            <div class="glass-panel rounded-2xl p-6 text-center hover:scale-105 transition-transform">
+                <div class="w-14 h-14 mx-auto mb-3 rounded-2xl bg-purple-100 dark:bg-purple-900/30 text-purple-600 flex items-center justify-center">
+                    <i data-lucide="graduation-cap" class="w-7 h-7"></i>
+                </div>
+                <p class="text-3xl font-bold text-slate-800 dark:text-white" id="techniqueScore">0%</p>
+                <p class="text-sm text-slate-500 dark:text-slate-400 mt-1">Technique</p>
+            </div>
+            <div class="glass-panel rounded-2xl p-6 text-center hover:scale-105 transition-transform">
+                <div class="w-14 h-14 mx-auto mb-3 rounded-2xl bg-cyan-100 dark:bg-cyan-900/30 text-cyan-600 flex items-center justify-center">
+                    <i data-lucide="cpu" class="w-7 h-7"></i>
+                </div>
+                <p class="text-3xl font-bold text-slate-800 dark:text-white" id="digitalScore">0%</p>
+                <p class="text-sm text-slate-500 dark:text-slate-400 mt-1">Digital</p>
+            </div>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-6 fade-in-up stagger-2">
+            <div class="glass-panel rounded-2xl p-6 pillar-card pillar-body">
+                <div class="flex justify-between items-start mb-4">
+                    <div class="flex items-center gap-3">
+                        <div class="p-3 rounded-xl bg-orange-100 dark:bg-orange-900/30 text-orange-600">
+                            <i data-lucide="heart-pulse" class="w-6 h-6"></i>
+                        </div>
+                        <div>
+                            <h3 class="text-xl font-bold">Body</h3>
+                            <p class="text-sm text-slate-500">Physical Foundation</p>
+                        </div>
+                    </div>
+                    <div class="text-right">
+                        <p class="text-2xl font-bold text-orange-600" id="bodyPercent">0%</p>
+                    </div>
+                </div>
+                <div class="space-y-2" id="bodyTasks"></div>
+            </div>
+
+            <div class="glass-panel rounded-2xl p-6 pillar-card pillar-control">
+                <div class="flex justify-between items-start mb-4">
+                    <div class="flex items-center gap-3">
+                        <div class="p-3 rounded-xl bg-blue-100 dark:bg-blue-900/30 text-blue-600">
+                            <i data-lucide="compass" class="w-6 h-6"></i>
+                        </div>
+                        <div>
+                            <h3 class="text-xl font-bold">Control</h3>
+                            <p class="text-sm text-slate-500">Time & Discipline</p>
+                        </div>
+                    </div>
+                    <div class="text-right">
+                        <p class="text-2xl font-bold text-blue-600" id="controlPercent">0%</p>
+                    </div>
+                </div>
+                <div class="space-y-2" id="controlTasks"></div>
+            </div>
+
+            <div class="glass-panel rounded-2xl p-6 pillar-card pillar-technique">
+                <div class="flex justify-between items-start mb-4">
+                    <div class="flex items-center gap-3">
+                        <div class="p-3 rounded-xl bg-purple-100 dark:bg-purple-900/30 text-purple-600">
+                            <i data-lucide="book-open" class="w-6 h-6"></i>
+                        </div>
+                        <div>
+                            <h3 class="text-xl font-bold">Technique</h3>
+                            <p class="text-sm text-slate-500">EPR Expertise</p>
+                        </div>
+                    </div>
+                    <div class="text-right">
+                        <p class="text-2xl font-bold text-purple-600" id="techniquePercent">0%</p>
+                    </div>
+                </div>
+                <div class="space-y-2" id="techniqueTasks"></div>
+            </div>
+
+            <div class="glass-panel rounded-2xl p-6 pillar-card pillar-digital">
+                <div class="flex justify-between items-start mb-4">
+                    <div class="flex items-center gap-3">
+                        <div class="p-3 rounded-xl bg-cyan-100 dark:bg-cyan-900/30 text-cyan-600">
+                            <i data-lucide="code-2" class="w-6 h-6"></i>
+                        </div>
+                        <div>
+                            <h3 class="text-xl font-bold">Digital Mastery</h3>
+                            <p class="text-sm text-slate-500">Tech & Tools</p>
+                        </div>
+                    </div>
+                    <div class="text-right">
+                        <p class="text-2xl font-bold text-cyan-600" id="digitalPercent">0%</p>
+                    </div>
+                </div>
+                <div class="space-y-2" id="digitalTasks"></div>
+            </div>
+
+            <div class="glass-panel rounded-2xl p-6 pillar-card pillar-mind">
+                <div class="flex justify-between items-start mb-4">
+                    <div class="flex items-center gap-3">
+                        <div class="p-3 rounded-xl bg-pink-100 dark:bg-pink-900/30 text-pink-600">
+                            <i data-lucide="brain" class="w-6 h-6"></i>
+                        </div>
+                        <div>
+                            <h3 class="text-xl font-bold">Mind</h3>
+                            <p class="text-sm text-slate-500">Mental Growth</p>
+                        </div>
+                    </div>
+                    <div class="text-right">
+                        <p class="text-2xl font-bold text-pink-600" id="mindPercent">0%</p>
+                    </div>
+                </div>
+                <div class="space-y-2" id="mindTasks"></div>
+            </div>
+
+            <div class="glass-panel rounded-2xl p-6 pillar-card pillar-spirit">
+                <div class="flex justify-between items-start mb-4">
+                    <div class="flex items-center gap-3">
+                        <div class="p-3 rounded-xl bg-amber-100 dark:bg-amber-900/30 text-amber-600">
+                            <i data-lucide="flame" class="w-6 h-6"></i>
+                        </div>
+                        <div>
+                            <h3 class="text-xl font-bold">Spirit</h3>
+                            <p class="text-sm text-slate-500">Purpose & Drive</p>
+                        </div>
+                    </div>
+                    <div class="text-right">
+                        <p class="text-2xl font-bold text-amber-600" id="spiritPercent">0%</p>
+                    </div>
+                </div>
+                <div class="space-y-2" id="spiritTasks"></div>
+            </div>
+
+            <div class="glass-panel rounded-2xl p-6 pillar-card pillar-karma">
+                <div class="flex justify-between items-start mb-4">
+                    <div class="flex items-center gap-3">
+                        <div class="p-3 rounded-xl bg-emerald-100 dark:bg-emerald-900/30 text-emerald-600">
+                            <i data-lucide="scale" class="w-6 h-6"></i>
+                        </div>
+                        <div>
+                            <h3 class="text-xl font-bold">Karma</h3>
+                            <p class="text-sm text-slate-500">Integrity & Service</p>
+                        </div>
+                    </div>
+                    <div class="text-right">
+                        <p class="text-2xl font-bold text-emerald-600" id="karmaPercent">0%</p>
+                    </div>
+                </div>
+                <div class="space-y-2" id="karmaTasks"></div>
+            </div>
+
+            <div class="glass-panel rounded-2xl p-6 pillar-card pillar-team">
+                <div class="flex justify-between items-start mb-4">
+                    <div class="flex items-center gap-3">
+                        <div class="p-3 rounded-xl bg-indigo-100 dark:bg-indigo-900/30 text-indigo-600">
+                            <i data-lucide="users" class="w-6 h-6"></i>
+                        </div>
+                        <div>
+                            <h3 class="text-xl font-bold">Team</h3>
+                            <p class="text-sm text-slate-500">Network & Collaboration</p>
+                        </div>
+                    </div>
+                    <div class="text-right">
+                        <p class="text-2xl font-bold text-indigo-600" id="teamPercent">0%</p>
+                    </div>
+                </div>
+                <div class="space-y-2" id="teamTasks"></div>
+            </div>
+        </div>
+
+        <div class="glass-panel rounded-2xl p-8 fade-in-up stagger-3">
+            <div class="flex flex-col md:flex-row justify-between items-start md:items-center mb-8 gap-4">
+                <div>
+                    <h2 class="text-2xl font-bold flex items-center gap-3">
+                        <i data-lucide="calendar-check" class="w-7 h-7 text-emerald-500"></i>
+                        6-Month Consistency Tracker
+                    </h2>
+                    <p class="text-slate-500 dark:text-slate-400 mt-1">Mark each day you complete your Harada routine. Build the streak!</p>
+                </div>
+                <div class="flex items-center gap-4 bg-white dark:bg-slate-800 rounded-xl p-4 border border-slate-200 dark:border-slate-700">
+                    <div class="text-center">
+                        <p class="text-3xl font-bold text-emerald-600" id="currentStreak">0</p>
+                        <p class="text-xs text-slate-500 uppercase tracking-wider">Day Streak</p>
+                    </div>
+                    <div class="w-px h-12 bg-slate-200 dark:bg-slate-700"></div>
+                    <div class="text-center">
+                        <p class="text-3xl font-bold text-blue-600" id="totalMarked">0</p>
+                        <p class="text-xs text-slate-500 uppercase tracking-wider">Total Days</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="month-grid" id="sixMonthCalendar"></div>
+
+            <div class="mt-6 flex items-center gap-6 text-sm text-slate-600 dark:text-slate-400 bg-slate-50 dark:bg-slate-800/50 rounded-xl p-4">
+                <span class="flex items-center gap-2">
+                    <div class="w-4 h-4 rounded bg-emerald-500"></div> Completed
+                </span>
+                <span class="flex items-center gap-2">
+                    <div class="w-4 h-4 rounded bg-slate-200 dark:bg-slate-700"></div> Missed
+                </span>
+                <span class="flex items-center gap-2">
+                    <div class="w-4 h-4 rounded bg-blue-500 ring-2 ring-blue-300"></div> Today
+                </span>
+                <span class="ml-auto text-xs italic">Click any day to toggle completion</span>
+            </div>
+        </div>
+
+        <div class="glass-panel rounded-2xl p-8 fade-in-up stagger-4">
+            <h2 class="text-2xl font-bold mb-6 flex items-center gap-3">
+                <i data-lucide="clipboard-check" class="w-7 h-7 text-purple-500"></i>
+                Weekly Harada Review
+            </h2>
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                <div class="space-y-4">
+                    <div class="bg-white dark:bg-slate-800 rounded-xl p-4 border border-slate-200 dark:border-slate-700">
+                        <label class="block text-sm font-medium text-slate-700 dark:text-slate-300 mb-2">Overall Progress This Week (%)</label>
+                        <input type="number" id="weeklyProgress" class="w-full text-3xl font-bold bg-transparent border-none focus:outline-none text-slate-800 dark:text-white" placeholder="0" min="0" max="100">
+                        <div class="mt-2 h-2 bg-slate-200 dark:bg-slate-700 rounded-full overflow-hidden">
+                            <div id="weeklyProgressBar" class="h-full bg-gradient-to-r from-emerald-500 to-teal-500 transition-all duration-500" style="width: 0%"></div>
+                        </div>
+                    </div>
+                    
+                    <div class="bg-white dark:bg-slate-800 rounded-xl p-4 border border-slate-200 dark:border-slate-700">
+                        <label class="block text-sm font-medium text-slate-700 dark:text-slate-300 mb-2">Biggest Win This Week</label>
+                        <textarea id="weeklyWin" rows="3" class="w-full bg-slate-50 dark:bg-slate-900 rounded-lg p-3 text-sm border border-slate-200 dark:border-slate-700 focus:outline-none focus:ring-2 focus:ring-emerald-500 resize-none" placeholder="What was your biggest achievement this week?"></textarea>
+                    </div>
+                    
+                    <div class="bg-white dark:bg-slate-800 rounded-xl p-4 border border-slate-200 dark:border-slate-700">
+                        <label class="block text-sm font-medium text-slate-700 dark:text-slate-300 mb-2">One Action to Improve Next Week</label>
+                        <textarea id="weeklyImprovement" rows="3" class="w-full bg-slate-50 dark:bg-slate-900 rounded-lg p-3 text-sm border border-slate-200 dark:border-slate-700 focus:outline-none focus:ring-2 focus:ring-blue-500 resize-none" placeholder="What will you do differently next week?"></textarea>
+                    </div>
+                </div>
+
+                <div class="space-y-4">
+                    <h3 class="font-semibold text-lg flex items-center gap-2 text-slate-800 dark:text-white">
+                        <i data-lucide="link" class="w-5 h-5 text-blue-500"></i>
+                        Kenya EPR Resources
+                    </h3>
+                    
+                    <div class="space-y-3">
+                        <a href="https://nema.go.ke/extended-producer-responsibility-epr/" target="_blank" class="resource-link flex items-center gap-3 p-4 rounded-xl bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 group">
+                            <div class="w-10 h-10 rounded-lg bg-blue-100 dark:bg-blue-900/30 text-blue-600 flex items-center justify-center group-hover:scale-110 transition-transform">
+                                <i data-lucide="external-link" class="w-5 h-5"></i>
+                            </div>
+                            <div class="flex-1">
+                                <p class="font-medium text-sm">Official NEMA EPR Regulations 2024</p>
+                                <p class="text-xs text-slate-500">Read one section daily</p>
+                            </div>
+                        </a>
+                        
+                        <a href="https://nema.go.ke/wp-content/uploads/2024/10/EPR-Plan-Template.pdf" target="_blank" class="resource-link flex items-center gap-3 p-4 rounded-xl bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 group">
+                            <div class="w-10 h-10 rounded-lg bg-emerald-100 dark:bg-emerald-900/30 text-emerald-600 flex items-center justify-center group-hover:scale-110 transition-transform">
+                                <i data-lucide="file-text" class="w-5 h-5"></i>
+                            </div>
+                            <div class="flex-1">
+                                <p class="font-medium text-sm">EPR Plan Template (Official)</p>
+                                <p class="text-xs text-slate-500">Download & study</p>
+                            </div>
+                        </a>
+                        
+                        <a href="https://new.kenyalaw.org/akn/ke/act/ln/2024/176/eng@2025-03-24" target="_blank" class="resource-link flex items-center gap-3 p-4 rounded-xl bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 group">
+                            <div class="w-10 h-10 rounded-lg bg-amber-100 dark:bg-amber-900/30 text-amber-600 flex items-center justify-center group-hover:scale-110 transition-transform">
+                                <i data-lucide="scale" class="w-5 h-5"></i>
+                            </div>
+                            <div class="flex-1">
+                                <p class="font-medium text-sm">Sustainable Waste Management Act</p>
+                                <p class="text-xs text-slate-500">Legal Notice 2024</p>
+                            </div>
+                        </a>
+                        
+                        <a href="https://www.eprok.co.ke/" target="_blank" class="resource-link flex items-center gap-3 p-4 rounded-xl bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 group">
+                            <div class="w-10 h-10 rounded-lg bg-purple-100 dark:bg-purple-900/30 text-purple-600 flex items-center justify-center group-hover:scale-110 transition-transform">
+                                <i data-lucide="users-2" class="w-5 h-5"></i>
+                            </div>
+                            <div class="flex-1">
+                                <p class="font-medium text-sm">KEPRO / EPROK Producer Orgs</p>
+                                <p class="text-xs text-slate-500">Explore partnership</p>
+                            </div>
+                        </a>
+                    </div>
+
+                    <div class="mt-6 p-4 rounded-xl bg-gradient-to-r from-emerald-50 to-teal-50 dark:from-emerald-900/20 dark:to-teal-900/20 border border-emerald-200 dark:border-emerald-800">
+                        <div class="flex items-start gap-3">
+                            <i data-lucide="lightbulb" class="w-5 h-5 text-emerald-600 mt-0.5"></i>
+                            <div>
+                                <p class="font-medium text-sm text-emerald-800 dark:text-emerald-300">WWF Alignment Tip</p>
+                                <p class="text-sm text-emerald-700 dark:text-emerald-400 mt-1">Link one current WWF project to EPR consulting work this week. Document the connection.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="glass-panel rounded-2xl p-8 fade-in-up">
+            <h2 class="text-2xl font-bold mb-6 flex items-center gap-3">
+                <i data-lucide="grid-3x3" class="w-7 h-7 text-indigo-500"></i>
+                Visual 8×8 Grid Status
+            </h2>
+            
+            <div class="grid grid-cols-4 md:grid-cols-8 gap-3" id="visualGrid"></div>
+            
+            <div class="mt-6 grid grid-cols-2 md:grid-cols-4 gap-4 text-center">
+                <div class="p-3 rounded-lg bg-orange-50 dark:bg-orange-900/20">
+                    <p class="text-2xl font-bold text-orange-600" id="bodyCount">0/8</p>
+                    <p class="text-xs text-slate-600 dark:text-slate-400">Body</p>
+                </div>
+                <div class="p-3 rounded-lg bg-blue-50 dark:bg-blue-900/20">
+                    <p class="text-2xl font-bold text-blue-600" id="controlCount">0/8</p>
+                    <p class="text-xs text-slate-600 dark:text-slate-400">Control</p>
+                </div>
+                <div class="p-3 rounded-lg bg-purple-50 dark:bg-purple-900/20">
+                    <p class="text-2xl font-bold text-purple-600" id="techniqueCount">0/8</p>
+                    <p class="text-xs text-slate-600 dark:text-slate-400">Technique</p>
+                </div>
+                <div class="p-3 rounded-lg bg-cyan-50 dark:bg-cyan-900/20">
+                    <p class="text-2xl font-bold text-cyan-600" id="digitalCount">0/8</p>
+                    <p class="text-xs text-slate-600 dark:text-slate-400">Digital</p>
+                </div>
+                <div class="p-3 rounded-lg bg-pink-50 dark:bg-pink-900/20">
+                    <p class="text-2xl font-bold text-pink-600" id="mindCount">0/8</p>
+                    <p class="text-xs text-slate-600 dark:text-slate-400">Mind</p>
+                </div>
+                <div class="p-3 rounded-lg bg-amber-50 dark:bg-amber-900/20">
+                    <p class="text-2xl font-bold text-amber-600" id="spiritCount">0/8</p>
+                    <p class="text-xs text-slate-600 dark:text-slate-400">Spirit</p>
+                </div>
+                <div class="p-3 rounded-lg bg-emerald-50 dark:bg-emerald-900/20">
+                    <p class="text-2xl font-bold text-emerald-600" id="karmaCount">0/8</p>
+                    <p class="text-xs text-slate-600 dark:text-slate-400">Karma</p>
+                </div>
+                <div class="p-3 rounded-lg bg-indigo-50 dark:bg-indigo-900/20">
+                    <p class="text-2xl font-bold text-indigo-600" id="teamCount">0/8</p>
+                    <p class="text-xs text-slate-600 dark:text-slate-400">Team</p>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    <script>
+        lucide.createIcons();
+        
+        // daily: true = must be ticked every day; false = milestone (tick once)
+        const haradaData = {
+            body: [
+                { text: "30-minute run or strength training every morning", daily: true },
+                { text: "8 hours of quality sleep with fixed bedtime", daily: true },
+                { text: "Nutritious, locally sourced Kenyan meals (focus on sustainable ingredients)", daily: true },
+                { text: "10-minute yoga or stretch break during workday", daily: true },
+                { text: "Drink 3 litres of water daily", daily: true },
+                { text: "Weekly fitness tracking + annual health check-up", daily: false },
+                { text: "Active commuting or walking meetings when possible", daily: true },
+                { text: "Monthly nature hike or team sport for recovery and networking", daily: false }
+            ],
+            control: [
+                { text: "Calendar-block 1 dedicated hour daily for EPR/digital growth", daily: true },
+                { text: "Morning priority review (WWF tasks vs. consultant development)", daily: true },
+                { text: "Practise saying \"no\" to non-aligned requests", daily: true },
+                { text: "Pomodoro technique for all focused work", daily: true },
+                { text: "Strict log-off time to protect evenings", daily: true },
+                { text: "Daily discipline reflection journal", daily: true },
+                { text: "Automate routine WWF tasks to free capacity", daily: false },
+                { text: "Sunday time-audit to balance current role and new path", daily: false }
+            ],
+            technique: [
+                { text: "Read & summarise one EPR report/article daily (Kenya + global)", daily: true },
+                { text: "Study Kenya EPR regulations vs. international benchmarks", daily: false },
+                { text: "Complete one online EPR module (UNEP, EU, or similar)", daily: false },
+                { text: "Draft one EPR policy recommendation daily for a sector", daily: true },
+                { text: "Analyse one successful African EPR case study weekly", daily: false },
+                { text: "Update personal EPR knowledge base with new laws", daily: false },
+                { text: "Simulate client EPR compliance scenarios", daily: false },
+                { text: "Explain one EPR concept to a WWF colleague weekly", daily: false }
+            ],
+            digital: [
+                { text: "30 minutes daily mastering a tool (AI, Tableau, Python, GIS, etc.)", daily: true },
+                { text: "Build/update personal EPR/digital portfolio website", daily: false },
+                { text: "Apply one digital tool to a current WWF policy project", daily: false },
+                { text: "Use AI daily for policy drafting or data analysis", daily: true },
+                { text: "Create one digital content piece weekly (LinkedIn/blog/infographic)", daily: false },
+                { text: "Progress toward one digital certification (tracked daily)", daily: true },
+                { text: "Experiment with blockchain/digital tracking for EPR systems", daily: false },
+                { text: "Code simple sustainability data scripts or dashboards", daily: false }
+            ],
+            mind: [
+                { text: "Read 10 pages daily on consulting, leadership, or digital transformation", daily: true },
+                { text: "5-minute visualisation of your future EPR consultant success", daily: true },
+                { text: "Daily positive affirmations + growth-mindset reminders", daily: true },
+                { text: "Solve one real EPR/digital policy challenge on paper", daily: false },
+                { text: "Seek and apply weekly feedback from mentors", daily: false },
+                { text: "Emotional intelligence exercises (active listening practice)", daily: false },
+                { text: "Embrace challenges in your WWF role as training ground", daily: false },
+                { text: "15-minute daily presentation rehearsal on EPR topics", daily: true }
+            ],
+            spirit: [
+                { text: "Daily reaffirmation of your \"why\" (Kenya's green economy impact)", daily: true },
+                { text: "Celebrate every small daily win", daily: true },
+                { text: "Link one WWF project to future EPR consulting work", daily: false },
+                { text: "Share one insight with the WWF team to inspire others", daily: false },
+                { text: "Listen to one sustainability leadership podcast episode weekly", daily: false },
+                { text: "Set and track quarterly consultant milestones", daily: false },
+                { text: "Maintain a gratitude journal for current WWF opportunities", daily: true },
+                { text: "Mentor a young green-economy professional to fuel your drive", daily: false }
+            ],
+            karma: [
+                { text: "Act with full integrity in every WWF interaction", daily: true },
+                { text: "Participate in community clean-up or environmental service weekly", daily: false },
+                { text: "Provide value-first in all networking (no hard selling)", daily: true },
+                { text: "Ensure every piece of advice is transparent and unbiased", daily: true },
+                { text: "Share free EPR resources openly (LinkedIn, workshops)", daily: false },
+                { text: "Treat every stakeholder with respect and fairness", daily: true },
+                { text: "Align all work with Kenya's SDGs and national green goals", daily: true },
+                { text: "Stay humble and keep learning to build long-term trust", daily: true }
+            ],
+            team: [
+                { text: "Connect with one new EPR/digital sustainability contact daily (LinkedIn)", daily: true },
+                { text: "Engage actively in Kenya/Africa EPR forums and groups", daily: false },
+                { text: "Collaborate on at least one cross-functional WWF project", daily: false },
+                { text: "Attend one virtual or in-person industry event monthly", daily: false },
+                { text: "Follow up weekly with key contacts (offer help first)", daily: false },
+                { text: "Explore partnerships with digital agencies for future projects", daily: false },
+                { text: "Join relevant professional associations (circular economy, EPR networks)", daily: false },
+                { text: "Host internal WWF knowledge-sharing sessions on EPR/digital topics", daily: false }
+            ]
+        };
+
+        const pillarColors = {
+            body: 'bg-orange-500', control: 'bg-blue-500', technique: 'bg-purple-500',
+            digital: 'bg-cyan-500', mind: 'bg-pink-500', spirit: 'bg-amber-500',
+            karma: 'bg-emerald-500', team: 'bg-indigo-500'
+        };
+
+        // taskStatus stores milestone tasks: { 'body-0': true, ... }
+        // dailyStatus stores daily tasks per date: { 'body-0': { '2026-04-02': true, ... }, ... }
+        let taskStatus = JSON.parse(localStorage.getItem('haradaTasks')) || {};
+        let dailyStatus = JSON.parse(localStorage.getItem('haradaDaily')) || {};
+        let calendarData = JSON.parse(localStorage.getItem('haradaCalendar')) || {};
+        let weeklyData = JSON.parse(localStorage.getItem('haradaWeekly')) || {};
+
+        function todayKey() {
+            const d = new Date();
+            return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
+        }
+
+        function isDailyDoneToday(taskId) {
+            return !!(dailyStatus[taskId] && dailyStatus[taskId][todayKey()]);
+        }
+
+        document.addEventListener('DOMContentLoaded', () => {
+            renderAllPillars();
+            renderSixMonthCalendar();
+            renderVisualGrid();
+            updateStats();
+            loadWeeklyData();
+            
+            document.getElementById('currentDate').textContent = new Date().toLocaleDateString('en-US', { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' });
+            
+            document.getElementById('weeklyProgress').addEventListener('input', (e) => {
+                const val = Math.min(100, Math.max(0, e.target.value));
+                document.getElementById('weeklyProgressBar').style.width = val + '%';
+                saveWeeklyData();
+            });
+            
+            document.getElementById('weeklyWin').addEventListener('input', saveWeeklyData);
+            document.getElementById('weeklyImprovement').addEventListener('input', saveWeeklyData);
+        });
+
+        function renderAllPillars() {
+            Object.keys(haradaData).forEach(pillar => {
+                renderPillar(pillar, haradaData[pillar]);
+            });
+        }
+
+        function renderPillar(pillarKey, tasks) {
+            const container = document.getElementById(pillarKey + 'Tasks');
+            if (!container) return;
+            
+            container.innerHTML = tasks.map((task, idx) => {
+                const taskId = `${pillarKey}-${idx}`;
+                const isDaily = task.daily;
+                const isCompleted = isDaily ? isDailyDoneToday(taskId) : (taskStatus[taskId] || false);
+
+                // For daily tasks, show how many days completed total
+                let streakBadge = '';
+                if (isDaily) {
+                    const daysCount = dailyStatus[taskId] ? Object.values(dailyStatus[taskId]).filter(Boolean).length : 0;
+                    streakBadge = `<span class="text-xs px-1.5 py-0.5 rounded-full bg-blue-100 dark:bg-blue-900/40 text-blue-600 dark:text-blue-300 font-semibold whitespace-nowrap">${daysCount}d</span>`;
+                }
+                
+                return `
+                    <div class="task-row flex items-center gap-3 p-3 rounded-lg ${isCompleted ? 'bg-emerald-50 dark:bg-emerald-900/20' : 'bg-white dark:bg-slate-800/50'} border border-slate-100 dark:border-slate-700 cursor-pointer group"
+                         data-task-id="${taskId}" data-is-daily="${isDaily ? '1' : '0'}" onclick="handleTaskClick(this)">
+                        <input type="checkbox" class="checkbox-harada" ${isCompleted ? 'checked' : ''} onclick="event.stopPropagation(); handleTaskClick(this.closest('[data-task-id]'))">
+                        <span class="text-sm ${isCompleted ? 'line-through text-slate-400' : 'text-slate-700 dark:text-slate-300'} flex-1">${task.text}</span>
+                        ${isDaily ? `<span class="text-xs px-2 py-0.5 rounded-full bg-indigo-100 dark:bg-indigo-900/40 text-indigo-600 dark:text-indigo-300 font-semibold whitespace-nowrap">📅 Daily</span>` : `<span class="text-xs px-2 py-0.5 rounded-full bg-slate-100 dark:bg-slate-700 text-slate-500 font-medium whitespace-nowrap">Once</span>`}
+                        ${streakBadge}
+                        ${isCompleted ? '<i data-lucide="check-circle" class="w-5 h-5 text-emerald-500 shrink-0"></i>' : ''}
+                    </div>
+                `;
+            }).join('');
+            
+            lucide.createIcons();
+            updatePillarPercentage(pillarKey, tasks.length);
+        }
+
+        function handleTaskClick(el) {
+            const taskId = el.dataset.taskId;
+            const isDaily = el.dataset.isDaily === '1';
+            toggleTask(taskId, isDaily);
+        }
+
+        function toggleTask(taskId, isDaily) {
+            if (isDaily) {
+                // Toggle today's entry for daily tasks
+                if (!dailyStatus[taskId]) dailyStatus[taskId] = {};
+                const today = todayKey();
+                dailyStatus[taskId][today] = !dailyStatus[taskId][today];
+                localStorage.setItem('haradaDaily', JSON.stringify(dailyStatus));
+            } else {
+                taskStatus[taskId] = !taskStatus[taskId];
+                localStorage.setItem('haradaTasks', JSON.stringify(taskStatus));
+            }
+            
+            const pillarKey = taskId.split('-')[0];
+            renderPillar(pillarKey, haradaData[pillarKey]);
+            renderVisualGrid();
+            updateStats();
+            
+            // Celebrate if all 8 tasks in the pillar are done today/overall
+            const pillarDone = haradaData[pillarKey].filter((task, idx) => {
+                const tid = `${pillarKey}-${idx}`;
+                return task.daily ? isDailyDoneToday(tid) : (taskStatus[tid] || false);
+            }).length;
+            if (pillarDone === 8) {
+                celebratePillarCompletion(pillarKey);
+            }
+        }
+
+        function updatePillarPercentage(pillarKey, total) {
+            const completed = haradaData[pillarKey].filter((task, idx) => {
+                const tid = `${pillarKey}-${idx}`;
+                return task.daily ? isDailyDoneToday(tid) : (taskStatus[tid] || false);
+            }).length;
+            const percentage = Math.round((completed / total) * 100);
+            
+            const percentEl = document.getElementById(pillarKey + 'Percent');
+            const scoreEl = document.getElementById(pillarKey + 'Score');
+            const countEl = document.getElementById(pillarKey + 'Count');
+            
+            if (percentEl) percentEl.textContent = percentage + '%';
+            if (scoreEl) scoreEl.textContent = percentage + '%';
+            if (countEl) countEl.textContent = `${completed}/${total}`;
+        }
+
+        function renderSixMonthCalendar() {
+            const container = document.getElementById('sixMonthCalendar');
+            const months = [];
+            const today = new Date();
+            
+            for (let i = 0; i < 6; i++) {
+                const d = new Date(today.getFullYear(), today.getMonth() + i, 1);
+                months.push({
+                    name: d.toLocaleString('default', { month: 'long' }),
+                    shortName: d.toLocaleString('default', { month: 'short' }),
+                    year: d.getFullYear(),
+                    days: new Date(d.getFullYear(), d.getMonth() + 1, 0).getDate(),
+                    key: `${d.getFullYear()}-${d.getMonth()}`
+                });
+            }
+            
+            container.innerHTML = months.map((month, idx) => {
+                const monthData = calendarData[month.key] || {};
+                const completedDays = Object.values(monthData).filter(v => v).length;
+                const percentage = Math.round((completedDays / month.days) * 100);
+                const isCurrentMonth = idx === 0;
+                
+                return `
+                    <div class="bg-white dark:bg-slate-800 rounded-2xl p-4 border border-slate-200 dark:border-slate-700 shadow-sm hover:shadow-md transition-shadow">
+                        <div class="flex justify-between items-center mb-3">
+                            <div>
+                                <h4 class="font-bold text-lg ${isCurrentMonth ? 'text-emerald-600 dark:text-emerald-400' : ''}">${month.shortName}</h4>
+                                <p class="text-xs text-slate-500">${month.year}</p>
+                            </div>
+                            <div class="text-right">
+                                <span class="text-2xl font-bold ${percentage > 50 ? 'text-emerald-600' : 'text-slate-600'}">${percentage}%</span>
+                            </div>
+                        </div>
+                        
+                        <div class="grid grid-cols-7 gap-1 text-xs mb-2 text-center text-slate-400">
+                            <span>S</span><span>M</span><span>T</span><span>W</span><span>T</span><span>F</span><span>S</span>
+                        </div>
+                        
+                        <div class="grid grid-cols-7 gap-1">
+                            ${Array.from({length: month.days}, (_, i) => {
+                                const day = i + 1;
+                                const isCompleted = monthData[day];
+                                const isToday = isCurrentMonth && day === today.getDate();
+                                
+                                return `
+                                    <button class="calendar-day aspect-square rounded-lg flex items-center justify-center text-xs font-medium
+                                        ${isCompleted ? 'bg-emerald-500 text-white shadow-md' : 'bg-slate-100 dark:bg-slate-700 text-slate-600 dark:text-slate-400 hover:bg-slate-200 dark:hover:bg-slate-600'}
+                                        ${isToday ? 'ring-2 ring-blue-500 ring-offset-2 dark:ring-offset-slate-800 bg-blue-50 dark:bg-blue-900/30 text-blue-600' : ''}"
+                                        onclick="toggleCalendarDay('${month.key}', ${day})"
+                                        title="${month.name} ${day}">
+                                        ${day}
+                                    </button>
+                                `;
+                            }).join('')}
+                        </div>
+                        
+                        <div class="mt-3 pt-3 border-t border-slate-100 dark:border-slate-700 flex justify-between items-center text-xs">
+                            <span class="text-slate-500">${completedDays} days completed</span>
+                            <div class="w-16 h-1.5 bg-slate-200 dark:bg-slate-700 rounded-full overflow-hidden">
+                                <div class="h-full bg-emerald-500 rounded-full" style="width: ${percentage}%"></div>
+                            </div>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+            
+            updateStreakStats();
+        }
+
+        function toggleCalendarDay(monthKey, day) {
+            if (!calendarData[monthKey]) calendarData[monthKey] = {};
+            calendarData[monthKey][day] = !calendarData[monthKey][day];
+            localStorage.setItem('haradaCalendar', JSON.stringify(calendarData));
+            renderSixMonthCalendar();
+            updateStats();
+            
+            const streak = calculateCurrentStreak();
+            if (calendarData[monthKey][day] && (streak === 7 || streak === 30 || streak === 100)) {
+                celebrateStreak(streak);
+            }
+        }
+
+        function calculateCurrentStreak() {
+            let streak = 0;
+            const today = new Date();
+            const checkDate = new Date(today);
+            
+            while (true) {
+                const monthKey = `${checkDate.getFullYear()}-${checkDate.getMonth()}`;
+                const day = checkDate.getDate();
+                const monthData = calendarData[monthKey] || {};
+                
+                if (monthData[day]) {
+                    streak++;
+                    checkDate.setDate(checkDate.getDate() - 1);
+                } else {
+                    break;
+                }
+            }
+            
+            return streak;
+        }
+
+        function updateStreakStats() {
+            const streak = calculateCurrentStreak();
+            let total = 0;
+            Object.values(calendarData).forEach(month => {
+                total += Object.values(month).filter(v => v).length;
+            });
+            
+            document.getElementById('currentStreak').textContent = streak;
+            document.getElementById('totalMarked').textContent = total;
+        }
+
+        function renderVisualGrid() {
+            const container = document.getElementById('visualGrid');
+            const pillars = ['body', 'control', 'technique', 'digital', 'mind', 'spirit', 'karma', 'team'];
+            
+            container.innerHTML = pillars.map(pillar => {
+                const completed = haradaData[pillar].filter((task, idx) => {
+                    const tid = `${pillar}-${idx}`;
+                    return task.daily ? isDailyDoneToday(tid) : (taskStatus[tid] || false);
+                }).length;
+                const total = 8;
+                const cells = [];
+                
+                for (let i = 0; i < total; i++) {
+                    const isFilled = i < completed;
+                    cells.push(`
+                        <div class="aspect-square rounded-md ${isFilled ? pillarColors[pillar] : 'bg-slate-200 dark:bg-slate-700'} 
+                            ${isFilled ? 'shadow-sm' : ''} transition-all duration-300 hover:scale-110"></div>
+                    `);
+                }
+                
+                return `
+                    <div class="space-y-1">
+                        <p class="text-xs font-bold text-center mb-2 uppercase tracking-wider text-slate-600 dark:text-slate-400">${pillar}</p>
+                        <div class="grid grid-cols-4 gap-1">
+                            ${cells.join('')}
+                        </div>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        function updateStats() {
+            let totalCompleted = 0;
+            let totalTasks = 0;
+            
+            Object.keys(haradaData).forEach(pillar => {
+                const tasks = haradaData[pillar];
+                totalTasks += tasks.length;
+                const completed = tasks.filter((task, idx) => {
+                    const tid = `${pillar}-${idx}`;
+                    return task.daily ? isDailyDoneToday(tid) : (taskStatus[tid] || false);
+                }).length;
+                totalCompleted += completed;
+            });
+            
+            const overallPercentage = Math.round((totalCompleted / totalTasks) * 100);
+            document.getElementById('overallProgress').textContent = overallPercentage + '%';
+            
+            Object.keys(haradaData).forEach(pillar => {
+                updatePillarPercentage(pillar, haradaData[pillar].length);
+            });
+        }
+
+        function loadWeeklyData() {
+            if (weeklyData.progress) {
+                document.getElementById('weeklyProgress').value = weeklyData.progress;
+                document.getElementById('weeklyProgressBar').style.width = weeklyData.progress + '%';
+            }
+            if (weeklyData.win) document.getElementById('weeklyWin').value = weeklyData.win;
+            if (weeklyData.improvement) document.getElementById('weeklyImprovement').value = weeklyData.improvement;
+        }
+
+        function saveWeeklyData() {
+            weeklyData = {
+                progress: document.getElementById('weeklyProgress').value,
+                win: document.getElementById('weeklyWin').value,
+                improvement: document.getElementById('weeklyImprovement').value
+            };
+            localStorage.setItem('haradaWeekly', JSON.stringify(weeklyData));
+        }
+
+        function celebratePillarCompletion(pillar) {
+            for (let i = 0; i < 50; i++) {
+                const confetti = document.createElement('div');
+                confetti.className = 'confetti';
+                confetti.style.left = Math.random() * 100 + 'vw';
+                confetti.style.backgroundColor = ['#10b981', '#3b82f6', '#f59e0b', '#ec4899'][Math.floor(Math.random() * 4)];
+                confetti.style.animationDuration = (Math.random() * 2 + 2) + 's';
+                document.body.appendChild(confetti);
+                setTimeout(() => confetti.remove(), 4000);
+            }
+            alert(`🎉 Congratulations! You've completed all 8 tasks in the ${pillar.toUpperCase()} pillar!`);
+        }
+
+        function celebrateStreak(days) {
+            for (let i = 0; i < 100; i++) {
+                const confetti = document.createElement('div');
+                confetti.className = 'confetti';
+                confetti.style.left = Math.random() * 100 + 'vw';
+                confetti.style.backgroundColor = '#10b981';
+                confetti.style.animationDuration = (Math.random() * 2 + 3) + 's';
+                document.body.appendChild(confetti);
+                setTimeout(() => confetti.remove(), 5000);
+            }
+            alert(`🔥 Incredible! You've maintained a ${days}-day streak! Keep the momentum going!`);
+        }
+
+        function toggleTheme() {
+            document.documentElement.classList.toggle('dark');
+            localStorage.setItem('haradaTheme', document.documentElement.classList.contains('dark') ? 'dark' : 'light');
+        }
+
+        // ── PWA: inject manifest inline so single-file works ──────────────────
+        (function injectPWA() {
+            const manifest = {
+                name: "Harada Method – Alex Kubasu",
+                short_name: "Harada AK",
+                description: "Daily EPR Consultant & Digital Expert tracker",
+                start_url: "./",
+                display: "standalone",
+                background_color: "#f8fafc",
+                theme_color: "#059669",
+                icons: [
+                    { src: "data:image/svg+xml," + encodeURIComponent(`<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 192 192'><rect width='192' height='192' rx='32' fill='%23059669'/><circle cx='96' cy='96' r='52' fill='none' stroke='white' stroke-width='10'/><path d='M72 96l16 16 32-32' stroke='white' stroke-width='10' fill='none' stroke-linecap='round' stroke-linejoin='round'/></svg>`), sizes: "192x192", type: "image/svg+xml" },
+                    { src: "data:image/svg+xml," + encodeURIComponent(`<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'><rect width='512' height='512' rx='80' fill='%23059669'/><circle cx='256' cy='256' r='140' fill='none' stroke='white' stroke-width='24'/><path d='M196 256l44 44 84-84' stroke='white' stroke-width='24' fill='none' stroke-linecap='round' stroke-linejoin='round'/></svg>`), sizes: "512x512", type: "image/svg+xml" }
+                ]
+            };
+            const blob = new Blob([JSON.stringify(manifest)], {type: 'application/json'});
+            const url = URL.createObjectURL(blob);
+            document.getElementById('pwa-manifest').href = url;
+
+            // Service Worker for offline support
+            if ('serviceWorker' in navigator) {
+                const swCode = `
+                    const CACHE = 'harada-v1';
+                    const URLS = [self.location.href];
+                    self.addEventListener('install', e => e.waitUntil(caches.open(CACHE).then(c => c.addAll(URLS))));
+                    self.addEventListener('fetch', e => e.respondWith(caches.match(e.request).then(r => r || fetch(e.request))));
+                `;
+                const swBlob = new Blob([swCode], {type: 'application/javascript'});
+                const swUrl = URL.createObjectURL(swBlob);
+                navigator.serviceWorker.register(swUrl).catch(() => {});
+            }
+        })();
+
+        // ── Restore saved theme ───────────────────────────────────────────────
+        (function restoreTheme() {
+            if (localStorage.getItem('haradaTheme') === 'dark') {
+                document.documentElement.classList.add('dark');
+            }
+        })();
+    </script>
+    <!-- Mobile Install Banner -->
+    <div id="installBanner" class="hidden fixed bottom-6 left-4 right-4 z-50 glass-panel rounded-2xl p-4 shadow-2xl border border-emerald-200 dark:border-emerald-800 flex items-center gap-4">
+        <div class="w-12 h-12 rounded-xl bg-gradient-to-br from-emerald-500 to-teal-600 flex items-center justify-center text-white shrink-0 text-xl">🎯</div>
+        <div class="flex-1 min-w-0">
+            <p class="font-bold text-sm text-slate-800 dark:text-white">Add to Home Screen</p>
+            <p class="text-xs text-slate-500 dark:text-slate-400">Track your daily habits offline</p>
+        </div>
+        <button onclick="installApp()" class="px-4 py-2 bg-emerald-600 text-white rounded-xl text-sm font-bold shrink-0 hover:bg-emerald-700 transition-colors">Install</button>
+        <button onclick="document.getElementById('installBanner').classList.add('hidden')" class="p-1 text-slate-400 hover:text-slate-600 shrink-0">✕</button>
+    </div>
+
+    <script>
+        let deferredPrompt;
+        window.addEventListener('beforeinstallprompt', (e) => {
+            e.preventDefault();
+            deferredPrompt = e;
+            document.getElementById('installBanner').classList.remove('hidden');
+        });
+        window.addEventListener('appinstalled', () => {
+            document.getElementById('installBanner').classList.add('hidden');
+        });
+        function installApp() {
+            if (deferredPrompt) {
+                deferredPrompt.prompt();
+                deferredPrompt.userChoice.then(() => {
+                    deferredPrompt = null;
+                    document.getElementById('installBanner').classList.add('hidden');
+                });
+            }
+        }
+    </script>
+</body>
+</html>
